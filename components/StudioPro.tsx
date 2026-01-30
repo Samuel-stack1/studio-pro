@@ -836,34 +836,30 @@ export default function App() {
 
                             <div className="relative z-10 w-full h-full flex flex-col items-center justify-center p-8">
                                 {activeTab === 'tweetCarousel' ? (
-                                    <div className="w-full h-full flex flex-col justify-between items-center py-6 px-4">
-                                        <div className="flex-1 w-full flex flex-col justify-center items-center min-h-0">
-                                            <div className={`w-full p-10 rounded-[3.5rem] shadow-2xl transition-all duration-500 max-h-full overflow-hidden ${ART_PRESETS.find(p => p.id === tweetCarouselData.artStyle)?.card}`}>
-                                                <div className="flex gap-5 mb-6">
-                                                    <div className="w-14 h-14 rounded-full bg-current/10 border border-current/20 flex items-center justify-center overflow-hidden shrink-0">{tweetCarouselData.profilePic ? <img src={tweetCarouselData.profilePic} className="w-full h-full object-cover" /> : <User size={26} />}</div>
-                                                    <div className="flex-1 min-w-0 text-left"><div className="flex items-center gap-2 font-black text-xl truncate" style={{ color: tweetCarouselData.textColor }}>{tweetCarouselData.name} {tweetCarouselData.verified && <VerifiedBadge size={20} />}</div><div className="opacity-60 text-sm" style={{ color: tweetCarouselData.textColor }}>{tweetCarouselData.handle}</div></div>
-                                                    <Twitter className="shrink-0" size={28} style={{ color: tweetCarouselData.textColor, opacity: 0.8 }} />
-                                                </div>
-                                                <p className={`leading-tight break-words text-left whitespace-pre-line ${tweetCarouselData.bold ? 'font-black' : 'font-normal'}`} style={{ fontSize: getDynamicFontSize(tweetCarouselData.slides[currentSlide]?.text || '', 'tweetCarousel', tweetCarouselData.fontSizeAdjust), color: tweetCarouselData.textColor }}>{tweetCarouselData.slides[currentSlide]?.text || ''}</p>
-                                                {(tweetCarouselData.slides[currentSlide]?.image || tweetCarouselData.slides[currentSlide]?.video) && (
-                                                    <div className="mt-6 rounded-[2.5rem] overflow-hidden border border-current/10 aspect-video bg-black/20 shadow-inner shrink-0">{tweetCarouselData.slides[currentSlide]?.video ? (<video src={tweetCarouselData.slides[currentSlide].video as any} className="w-full h-full object-cover" autoPlay loop muted />) : (<img src={tweetCarouselData.slides[currentSlide].image as any} className="w-full h-full object-cover" />)}</div>
-                                                )}
+                                    <div className="w-full h-full flex flex-col justify-center items-center py-6 px-4 gap-8">
+                                        <div className={`w-full p-10 rounded-[3.5rem] shadow-2xl transition-all duration-500 overflow-hidden shrink-0 ${ART_PRESETS.find(p => p.id === tweetCarouselData.artStyle)?.card}`}>
+                                            <div className="flex gap-5 mb-6">
+                                                <div className="w-14 h-14 rounded-full bg-current/10 border border-current/20 flex items-center justify-center overflow-hidden shrink-0">{tweetCarouselData.profilePic ? <img src={tweetCarouselData.profilePic} className="w-full h-full object-cover" /> : <User size={26} />}</div>
+                                                <div className="flex-1 min-w-0 text-left"><div className="flex items-center gap-2 font-black text-xl truncate" style={{ color: tweetCarouselData.textColor }}>{tweetCarouselData.name} {tweetCarouselData.verified && <VerifiedBadge size={20} />}</div><div className="opacity-60 text-sm" style={{ color: tweetCarouselData.textColor }}>{tweetCarouselData.handle}</div></div>
+                                                <Twitter className="shrink-0" size={28} style={{ color: tweetCarouselData.textColor, opacity: 0.8 }} />
                                             </div>
+                                            <p className={`leading-tight break-words text-left whitespace-pre-line ${tweetCarouselData.bold ? 'font-black' : 'font-normal'}`} style={{ fontSize: getDynamicFontSize(tweetCarouselData.slides[currentSlide]?.text || '', 'tweetCarousel', tweetCarouselData.fontSizeAdjust), color: tweetCarouselData.textColor }}>{tweetCarouselData.slides[currentSlide]?.text || ''}</p>
+                                            {(tweetCarouselData.slides[currentSlide]?.image || tweetCarouselData.slides[currentSlide]?.video) && (
+                                                <div className="mt-6 rounded-[2.5rem] overflow-hidden border border-current/10 aspect-video bg-black/20 shadow-inner shrink-0">{tweetCarouselData.slides[currentSlide]?.video ? (<video src={tweetCarouselData.slides[currentSlide].video as any} className="w-full h-full object-cover" autoPlay loop muted />) : (<img src={tweetCarouselData.slides[currentSlide].image as any} className="w-full h-full object-cover" />)}</div>
+                                            )}
                                         </div>
-                                        <div className="w-full flex flex-col items-center gap-4 shrink-0 z-20 mt-4">
+                                        <div className="w-full flex flex-col items-center gap-4 shrink-0 z-20">
                                             <div className="flex gap-2">{tweetCarouselData.slides.map((_, i) => <div key={i} className={`h-1 rounded-full ${currentSlide === i ? 'w-10 bg-white shadow-xl' : 'w-2 bg-white/20'}`} />)}</div>
                                             <div className="h-[2px] w-8 bg-current opacity-20" style={{ backgroundColor: tweetCarouselData.textColor }} /><span className="text-[12px] font-black uppercase tracking-[0.5em] font-mono" style={{ color: tweetCarouselData.textColor }}>{tweetCarouselData.handle}</span>
                                         </div>
                                     </div>
                                 ) : activeTab === 'connected' || activeTab === 'series' || activeTab === 'lifestyle' ? (
-                                    <div className="w-full h-full flex flex-col justify-between items-center py-6 px-4">
+                                    <div className="w-full h-full flex flex-col justify-center items-center py-6 px-4 gap-8">
                                         {isPlaying && activeTab === 'connected' && (<div className="absolute top-0 left-0 w-full h-1.5 bg-white/10 z-40"><div key={currentSlide} className="h-full bg-blue-500 animate-progress" style={{ animationDuration: `${connectedData.duration}ms` }} /></div>)}
-                                        <div className="flex-1 w-full flex flex-col justify-center items-center min-h-0">
-                                            <div className={`w-full p-10 rounded-[3.5rem] flex flex-col items-center justify-center text-center overflow-hidden transition-all duration-500 max-h-full ${currentData.artStyle ? ART_PRESETS.find(p => p.id === currentData.artStyle)?.card : ''}`}>
-                                                <h2 key={currentSlide} className={`uppercase tracking-tighter drop-shadow-2xl break-words w-full whitespace-pre-line ${activeTab === 'connected' ? 'animate-scene-slide' : ''} ${currentData.bold ? 'font-black' : 'font-normal'}`} style={{ fontSize: getDynamicFontSize(currentData.slides[currentSlide]?.text || '', activeTab, currentData.fontSizeAdjust), color: currentData.textColor }}>{currentData.slides[currentSlide]?.text || ''}</h2>
-                                            </div>
+                                        <div className={`w-full p-10 rounded-[3.5rem] flex flex-col items-center justify-center text-center overflow-hidden transition-all duration-500 shrink-0 ${currentData.artStyle ? ART_PRESETS.find(p => p.id === currentData.artStyle)?.card : ''}`}>
+                                            <h2 key={currentSlide} className={`uppercase tracking-tighter drop-shadow-2xl break-words w-full whitespace-pre-line ${activeTab === 'connected' ? 'animate-scene-slide' : ''} ${currentData.bold ? 'font-black' : 'font-normal'}`} style={{ fontSize: getDynamicFontSize(currentData.slides[currentSlide]?.text || '', activeTab, currentData.fontSizeAdjust), color: currentData.textColor }}>{currentData.slides[currentSlide]?.text || ''}</h2>
                                         </div>
-                                        <div className="w-full flex flex-col items-center gap-4 shrink-0 z-20 mt-4">
+                                        <div className="w-full flex flex-col items-center gap-4 shrink-0 z-20">
                                             <div className="flex gap-2">{currentData.slides?.map((_: any, i: any) => <div key={i} className={`h-1 rounded-full ${currentSlide === i ? 'w-10 bg-white shadow-xl' : 'w-2 bg-white/20'}`} />)}</div>
                                             <div className="h-[2px] w-8 bg-current opacity-20" style={{ backgroundColor: currentData.textColor }} /><span className="text-[12px] font-black uppercase tracking-[0.5em] font-mono" style={{ color: currentData.textColor }}>{currentData.handle}</span>
                                         </div>
