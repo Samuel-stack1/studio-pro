@@ -196,6 +196,14 @@ function VerifiedBadge({ size = 18 }: any) {
     );
 }
 
+function TwitterXIcon({ size = 24, style, className }: any) {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} style={style}>
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+    );
+}
+
 function SidebarItem({ icon: Icon, label, active, onClick }: any) {
     return (
         <button onClick={onClick} className={`flex-shrink-0 flex items-center justify-center p-3 md:w-full md:flex-col md:py-4 transition-all border-t-2 md:border-t-0 md:border-r-2 ${active ? 'bg-blue-600/10 text-blue-500 border-blue-500 shadow-[inset_0_4px_10px_rgba(59,130,246,0.1)] md:shadow-[inset_-4px_0_10px_rgba(59,130,246,0.1)]' : 'text-slate-400 border-transparent hover:bg-slate-800'}`}>
@@ -841,7 +849,7 @@ export default function App() {
                                             <div className="flex gap-5 mb-6">
                                                 <div className="w-14 h-14 rounded-full bg-current/10 border border-current/20 flex items-center justify-center overflow-hidden shrink-0">{tweetCarouselData.profilePic ? <img src={tweetCarouselData.profilePic} className="w-full h-full object-cover" /> : <User size={26} />}</div>
                                                 <div className="flex-1 min-w-0 text-left"><div className="flex items-center gap-2 font-black text-xl truncate" style={{ color: tweetCarouselData.textColor }}>{tweetCarouselData.name} {tweetCarouselData.verified && <VerifiedBadge size={20} />}</div><div className="opacity-60 text-sm" style={{ color: tweetCarouselData.textColor }}>{tweetCarouselData.handle}</div></div>
-                                                <Twitter className="shrink-0" size={28} style={{ color: tweetCarouselData.textColor, opacity: 0.8 }} />
+                                                <TwitterXIcon className="shrink-0" size={28} style={{ color: tweetCarouselData.textColor, opacity: 0.8 }} />
                                             </div>
                                             <p className={`leading-tight break-words text-left whitespace-pre-line ${tweetCarouselData.bold ? 'font-black' : 'font-normal'}`} style={{ fontSize: getDynamicFontSize(tweetCarouselData.slides[currentSlide]?.text || '', 'tweetCarousel', tweetCarouselData.fontSizeAdjust), color: tweetCarouselData.textColor }}>{tweetCarouselData.slides[currentSlide]?.text || ''}</p>
                                             {(tweetCarouselData.slides[currentSlide]?.image || tweetCarouselData.slides[currentSlide]?.video) && (
@@ -885,7 +893,7 @@ export default function App() {
                                             <div className="w-16 h-16 rounded-full bg-current/10 border border-current/20 flex items-center justify-center overflow-hidden shrink-0">{twitterData.profilePic ? <img src={twitterData.profilePic} className="w-full h-full object-cover" /> : <User size={30} />}</div>
                                             <div className="flex-1 min-w-0 text-left"><div className="flex items-center gap-2 font-black text-2xl truncate" style={{ color: twitterData.textColor }}>{twitterData.name} {twitterData.verified && <VerifiedBadge size={22} />}</div><div className="opacity-60 text-lg text-left" style={{ color: twitterData.textColor }}>{twitterData.handle}</div></div>
                                             {/* FIX: PASSARINHO AGORA SEGUE A COR DA FONTE */}
-                                            <Twitter className="shrink-0" size={32} style={{ color: twitterData.textColor, opacity: 0.8 }} />
+                                            <TwitterXIcon className="shrink-0" size={32} style={{ color: twitterData.textColor, opacity: 0.8 }} />
                                         </div>
                                         <p className={`leading-tight break-words w-full text-left whitespace-pre-line ${twitterData.bold ? 'font-black' : 'font-normal'}`} style={{ fontSize: getDynamicFontSize(twitterData.content || '', 'twitter', twitterData.fontSizeAdjust), color: twitterData.textColor }}>{twitterData.content || ''}</p>
                                     </div>
